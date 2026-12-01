@@ -37,6 +37,10 @@ describe("chapter distribution", () => {
       chapterId: "mechanics", questionCount: 2, indexedQuestionCount: 3, observedSharePercent: 66.7,
     });
   });
+  it("cannot include review records even if a runtime caller supplies a verification override", () => {
+    const unsafeFilters = { verification: "NEEDS_REVIEW" } as unknown as { year?: number };
+    expect(getChapterDistribution(records, unsafeFilters)).toHaveLength(2);
+  });
   it("returns an empty result when no verified records match", () => {
     expect(getChapterDistribution(records, { year: 2030 })).toEqual([]);
   });
@@ -58,6 +62,10 @@ describe("import validation", () => {
   it("rejects verified records without chapter mapping", () => {
     const result = validatePyqRecord({ ...base, chapterId: null, chapterName: null });
     expect(result.errors).toContain("Verified records require a chapter mapping.");
+  });
+  it("rejects non-string enum values even when their string form is valid", () => {
+    const result = validatePyqRecord({ ...base, exam: ["JEE_MAIN"], subject: ["PHYSICS"], verification: ["VERIFIED"], rights: ["SOURCE_LINK_ONLY"] });
+    expect(result.valid).toBe(false);
   });
   it("rejects unknown or incomplete external data", () => {
     expect(validatePyqRecord(null).valid).toBe(false);
