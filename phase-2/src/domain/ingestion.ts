@@ -18,6 +18,15 @@ export interface AnswerKeyDocument {
   notes: string;
 }
 
+export interface QuestionPaperReference {
+  id: string;
+  exam: "JEE_MAIN" | "JEE_ADVANCED";
+  year: number;
+  session: string;
+  paper: string;
+  paperVerification: "OFFICIAL_LINK_VERIFIED" | "PENDING" | "REJECTED";
+}
+
 export interface QuestionIntakeRecord {
   id: string;
   paperId: string;
@@ -57,8 +66,12 @@ export function validateAnswerKeyDocument(value: unknown): IntakeValidation {
   return { valid: errors.length === 0, errors };
 }
 
-/** Enforces conservative gates: no question is VERIFIED without a reviewed syllabus mapping and source pair. */
-export function validateQuestionIntake(value: unknown, answerKeys: readonly AnswerKeyDocument[]): IntakeValidation {
+/** A question must match a verified paper and a verified key for the same exam/year/session/paper. */
+export function validateQuestionIntake(
+  value: unknown,
+  answerKeys: readonly AnswerKeyDocument[],
+  papers: readonly QuestionPaperReference[]
+): IntakeValidation {
   const errors: string[] = [];
   if (!value || typeof value !== "object") return { valid: false, errors: ["Question intake record must be an object."] };
   const q = value as Record<string, unknown>;
@@ -66,9 +79,21 @@ export function validateQuestionIntake(value: unknown, answerKeys: readonly Answ
     if (typeof q[field] !== "string" || !q[field].trim()) errors.push(`Missing required field: ${field}.`);
   }
   if (!["PHYSICS", "CHEMISTRY", "MATHEMATICS"].includes(String(q.subject))) errors.push("Invalid subject.");
-  if (!["DRAFT", "NEEDS_REVIEW", "VERIFIED", "REJECTED"].includes(String(q.verification))) errors.push("Invalid verification state.");
+  if (![ "DRAFT", "NEEDS_REVIEW", "VERIFIED", "REJECTED" ].includes(String(q.verification))) errors.push("Invalid verification state.");
   if (!["UNMAPPED", "CANDIDATE", "REVIEWED"].includes(String(q.mappingStatus))) errors.push("Invalid mapping state.");
-  if (!answerKeys.some(key => key.id === q.answerKeyDocumentId && key.status === "OFFICIAL_FINAL_KEY_LINK_VERIFIED")) errors.push("Question must reference a registered official final answer key.");
+  const key = answerKeys.find(item => item.id === q.answerKeyDocumentId && item.status === "OFFICIAL_FINAL_KEY_LINK_VERIFIED");
+  if (!key) errors.push("Question must reference a registered official final answer key.");
+  const paper = papers.find(item => item.id === q.paperId && item.paperVerification === "OFFICIAL_LINK_VERIFIED");
+  if (!paper) errors.push("Question must reference a registered official question paper.");
+  if (key && paper && (
+    key.exam !== paper.exam ||
+    key.year !== paper.year ||
+    key.session.trim().toLowerCase() !== paper.session.trim().toLowerCase() ||
+    key.paper.trim().toLowerCase() !== paper.paper.trim().toLowerCase()
+  )) errors.push("Answer key does not match the question paper's exam, year, session and paper.");
+  if (q.section !== null && q.section !== undefined && (typeof q.section !== "string" || !q.section.trim())) errors.push("Section must be a non-empty string or null.");
+  if (q.chapterId !== null && q.chapterId !== undefined && (typeof q.chapterId !== "string" || !q.chapterId.trim())) errors.push("Chapter ID must be a non-empty string or null.");
+  if (q.topicId !== null && q.topicId !== undefined && (typeof q.topicId !== "string" || !q.topicId.trim())) errors.push("Topic ID must be a non-empty string or null.");
   if (q.verification === "VERIFIED" && (q.mappingStatus !== "REVIEWED" || typeof q.chapterId !== "string" || !q.chapterId.trim())) errors.push("Verified questions require a reviewed chapter mapping.");
   if (q.sourcePage !== null && q.sourcePage !== undefined && (!Number.isInteger(q.sourcePage) || Number(q.sourcePage) < 1)) errors.push("Source page must be a positive integer or null.");
   return { valid: errors.length === 0, errors };
