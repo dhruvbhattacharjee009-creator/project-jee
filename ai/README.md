@@ -15,8 +15,8 @@ This directory contains the independent, zero-budget AI research track for PROJE
 | Milestone | Deliverable | Status |
 |---|---|---|
 | 0.1 | Character-level bigram neural language model using NumPy | Implemented in this branch |
-| 0.2 | Tokeniser, dataset format, train/validation split | Planned |
-| 0.3 | Autograd/tensor engine and gradient checks | Planned |
+| 0.2 | Character tokenizer, bounded corpus loader, train/validation split | Implemented in this branch |
+| 0.3 | Autograd/tensor engine and gradient checks | Next |
 | 0.4 | Decoder-only Transformer implemented from first principles | Planned |
 | 0.5 | Licensed JEE learning corpus and provenance checks | Planned |
 | 0.6 | Reproducible training and evaluation suite | Planned |
@@ -37,7 +37,7 @@ Run tests:
 python -m unittest discover -s ai/tests -v
 ```
 
-The first model predicts the next **character** from the previous character. It is intentionally tiny and is a learning baseline, not a capable JEE tutor. The next milestone replaces this baseline with a token-based pipeline and then a Transformer.
+The first model predicts the next **character** from the previous character. It is intentionally tiny and is a learning baseline, not a capable JEE tutor. The tokenizer and bounded dataset pipeline are now available in `src/project_jee_ai/tokenizer.py` and `src/project_jee_ai/dataset.py`. See `MOBILE-TRAINING.md` for conservative 4 GB Android experiment limits.
 
 ## Zero-budget compute policy
 
