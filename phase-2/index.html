@@ -43,6 +43,11 @@ const labels={JEE_MAIN:"JEE Main",JEE_ADVANCED:"JEE Advanced",PHYSICS:"Physics",
 const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let records=[];
 function sessions(items){return new Set(items.map(q=>[q.exam,q.year,q.session,q.paper].join("|"))).size}
+function validRecord(q){
+ if(!q||typeof q!=="object")return false;
+ const https=u=>{try{return typeof u==="string"&&new URL(u).protocol==="https:"}catch{return false}};
+ return typeof q.id==="string"&&q.id.trim()&&["JEE_MAIN","JEE_ADVANCED"].includes(q.exam)&&Number.isInteger(q.year)&&q.year>=2002&&q.year<=2100&&["PHYSICS","CHEMISTRY","MATHEMATICS"].includes(q.subject)&&["DRAFT","NEEDS_REVIEW","VERIFIED","REJECTED"].includes(q.verification)&&["SOURCE_LINK_ONLY","PUBLIC_DOMAIN","LICENSED","PERMISSION_GRANTED"].includes(q.rights)&&typeof q.questionHash==="string"&&/^[0-9a-f]{64}$/.test(q.questionHash)&&https(q.sourceUrl)&&https(q.answerKeyUrl)&&typeof q.sourceTitle==="string"&&q.sourceTitle.trim()&&typeof q.sourceAccessedAt==="string"&&Number.isFinite(Date.parse(q.sourceAccessedAt))&&typeof q.questionNumber==="string"&&q.questionNumber.trim()&&typeof q.session==="string"&&q.session.trim()&&typeof q.paper==="string"&&q.paper.trim()&&(q.verification!=="VERIFIED"||(typeof q.chapterId==="string"&&q.chapterId.trim()&&typeof q.chapterName==="string"&&q.chapterName.trim()));
+}
 function render(){
  const term=$("search").value.trim().toLowerCase(),exam=$("exam").value,year=$("year").value,subject=$("subject").value,chapter=$("chapter").value;
  const found=records.filter(q=>q.verification==="VERIFIED"&&(!exam||q.exam===exam)&&(!year||String(q.year)===year)&&(!subject||q.subject===subject)&&(!chapter||q.chapterId===chapter)&&(!term||[q.id,q.chapterName,q.topicName,q.questionNumber].join(" ").toLowerCase().includes(term)));
@@ -65,8 +70,10 @@ try{
  const response=await fetch("./data/pyq-catalog.json",{cache:"no-store"});
  if(!response.ok)throw new Error("catalog unavailable");
  const payload=await response.json();
- records=Array.isArray(payload.questions)?payload.questions:[];
- $("dataStatus").textContent=records.length?"Loaded · verifying":"No records yet";
+ const incoming=Array.isArray(payload.questions)?payload.questions:[];
+ records=incoming.filter(validRecord);
+ const rejected=incoming.length-records.length;
+ $("dataStatus").textContent=rejected?("Rejected "+rejected+" invalid"):records.length?"Loaded":"No records yet";
  populate();
 }catch(error){
  $("dataStatus").textContent="Unavailable";
