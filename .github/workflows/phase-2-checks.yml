@@ -30,3 +30,4 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: node tests/site-smoke.mjs
+      - run: node tests/paper-sources-smoke.mjs
