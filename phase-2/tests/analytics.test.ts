@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getChapterDistribution, getSessionFrequency } from "../src/domain/analytics.js";
-import { filterPyqs, type PyqRecord } from "../src/domain/pyq.js";
+import { filterPyqs, validatePyqRecord, type PyqRecord } from "../src/domain/pyq.js";
 
 const base: PyqRecord = {
   id: "q1", exam: "JEE_MAIN", year: 2025, session: "January", paper: "Shift 1",
@@ -23,11 +23,9 @@ describe("verified PYQ filtering", () => {
   it("excludes unverified records by default", () => {
     expect(filterPyqs(records)).toHaveLength(3);
   });
-
   it("can retrieve review-queue records when explicitly requested", () => {
     expect(filterPyqs(records, { verification: "NEEDS_REVIEW" })).toHaveLength(1);
   });
-
   it("applies exam, year, subject and chapter filters", () => {
     expect(filterPyqs(records, { year: 2025, subject: "PHYSICS", chapterId: "mechanics" })).toHaveLength(1);
   });
@@ -35,20 +33,34 @@ describe("verified PYQ filtering", () => {
 
 describe("chapter distribution", () => {
   it("uses only verified records and reports the indexed corpus denominator", () => {
-    const result = getChapterDistribution(records);
-    expect(result[0]).toMatchObject({
-      chapterId: "mechanics",
-      questionCount: 2,
-      indexedQuestionCount: 3,
-      observedSharePercent: 66.7,
+    expect(getChapterDistribution(records)[0]).toMatchObject({
+      chapterId: "mechanics", questionCount: 2, indexedQuestionCount: 3, observedSharePercent: 66.7,
     });
   });
-
   it("returns an empty result when no verified records match", () => {
     expect(getChapterDistribution(records, { year: 2030 })).toEqual([]);
   });
-
   it("counts distinct exam sessions", () => {
     expect(getSessionFrequency(records)).toBe(2);
+  });
+});
+
+describe("import validation", () => {
+  it("accepts a complete source-backed record", () => {
+    expect(validatePyqRecord(base)).toEqual({ valid: true, errors: [] });
+  });
+  it("rejects insecure source URLs and malformed hashes", () => {
+    const result = validatePyqRecord({ ...base, sourceUrl: "http://example.org/paper", questionHash: "bad" });
+    expect(result.valid).toBe(false);
+    expect(result.errors).toContain("Source URL must use HTTPS.");
+    expect(result.errors).toContain("Question hash must be 64 lowercase hexadecimal characters.");
+  });
+  it("rejects verified records without chapter mapping", () => {
+    const result = validatePyqRecord({ ...base, chapterId: null, chapterName: null });
+    expect(result.errors).toContain("Verified records require a chapter mapping.");
+  });
+  it("rejects unknown or incomplete external data", () => {
+    expect(validatePyqRecord(null).valid).toBe(false);
+    expect(validatePyqRecord({ id: "x" }).valid).toBe(false);
   });
 });
