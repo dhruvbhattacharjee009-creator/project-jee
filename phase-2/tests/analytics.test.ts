@@ -24,6 +24,10 @@ describe("verified PYQ filtering", () => {
     expect(filterPyqs(records)).toHaveLength(3);
   });
 
+  it("can retrieve review-queue records when explicitly requested", () => {
+    expect(filterPyqs(records, { verification: "NEEDS_REVIEW" })).toHaveLength(1);
+  });
+
   it("applies exam, year, subject and chapter filters", () => {
     expect(filterPyqs(records, { year: 2025, subject: "PHYSICS", chapterId: "mechanics" })).toHaveLength(1);
   });
