@@ -38,7 +38,8 @@ export function filterPyqs(
   filters: PyqFilters = {},
 ): PyqRecord[] {
   return records.filter((record) => {
-    if (record.verification !== "VERIFIED") return false;
+    const expectedVerification = filters.verification ?? "VERIFIED";
+    if (record.verification !== expectedVerification) return false;
     if (filters.exam && record.exam !== filters.exam) return false;
     if (filters.year !== undefined && record.year !== filters.year) return false;
     if (filters.subject && record.subject !== filters.subject) return false;
