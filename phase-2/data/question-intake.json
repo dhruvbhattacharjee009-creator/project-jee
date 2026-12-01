@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "status": "EMPTY_UNTIL_QUESTION_LEVEL_RECONCILIATION",
+  "policy": "This is a metadata-only intake queue. Do not store full question statements, copied solutions, or complete answer-key tables. A question can enter VERIFIED PYQ analytics only after its exact paper, matching final key, subject, syllabus-version chapter and reviewer decision are recorded.",
+  "requiredFields": [
+    "id",
+    "paperId",
+    "questionNumber",
+    "subject",
+    "section",
+    "sourcePage",
+    "answerKeyDocumentId",
+    "questionIdOrStableReference",
+    "chapterId",
+    "topicId",
+    "mappingStatus",
+    "verification"
+  ],
+  "allowedVerification": ["DRAFT", "NEEDS_REVIEW", "VERIFIED", "REJECTED"],
+  "allowedMappingStatus": ["UNMAPPED", "CANDIDATE", "REVIEWED"],
+  "questions": [],
+  "reviewQueue": []
+}
