@@ -46,6 +46,6 @@ Run `node tests/paper-sources-smoke.mjs` from `phase-2/` to validate source-reco
 
 ## Final answer-key registry and question intake (2025)
 
-The paper-source registry now contains official final answer-key document references for JEE Main 2025 Session 1 and Session 2, plus JEE Advanced 2025 Paper 1 and Paper 2. NTA Main answer keys are session/shift indexes: a reviewer must match the exact exam date, shift, question ID and correct option ID before importing a question-level answer. The Advanced keys are paper-specific.
+The paper-source registry contains official final answer-key references for JEE Main 2025 Session 1 and Session 2. The JEE Advanced 2025 Paper 1 and Paper 2 final-key references are currently PENDING: earlier URLs did not provide independently verified final-key documents. NTA Main answer keys are session/shift indexes: a reviewer must match the exact exam date, shift, question ID and correct option ID before importing a question-level answer.
 
 Question-level records remain in `data/question-intake.json` and the queue is intentionally empty until paper/key reconciliation is performed. The intake contract stores only stable question identifiers, subject, section, source page, key reference and syllabus mapping metadata. It does not store copied question statements or full solution text. A record cannot be marked VERIFIED without a reviewed chapter mapping.
