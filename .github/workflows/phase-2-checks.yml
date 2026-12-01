@@ -4,6 +4,7 @@ on:
     branches: [phase-2-preparation]
     paths:
       - "phase-2/**"
+      - "index.html"
       - ".github/workflows/phase-2-checks.yml"
   pull_request:
     branches: [main]
