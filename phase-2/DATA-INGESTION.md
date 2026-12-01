@@ -28,3 +28,17 @@ A public download does not automatically mean unrestricted republication. When r
 ## Latest-five-years rule
 
 At the time this preparation branch was created, select the five latest **completed** exam years after confirming that both the relevant Main and Advanced examination cycle and official documents are available. Do not assume that a calendar year is complete merely because a paper date has passed.
+
+
+## Official paper source register (2021–2025)
+
+The current official source index is stored in `data/paper-sources.json` and browsed through `papers.html`.
+
+- 11 JEE Main 2025 Paper 1 PDF links are listed from the official NTA question-paper index.
+- 10 JEE Advanced PDFs cover Paper 1 and Paper 2 for 2021–2025 from the official JEE Advanced archive.
+- JEE Main 2021–2024 are present in the discovery queue as official archive indexes only. They are **not** counted as individually verified paper PDFs until each paper URL is matched.
+- The status `OFFICIAL_LINK_VERIFIED` means the direct PDF link was listed by the exam authority's official index/archive. It does not certify question extraction, answer-key correctness, chapter tagging or reuse rights.
+- Answer-key URLs are intentionally unlinked in this first source-index pass. Do not import question-level answer data until the final key for the same year/session/paper is matched.
+- All records use `SOURCE_LINK_ONLY`; the site links to official publishers rather than republishing the PDF content.
+
+Run `node tests/paper-sources-smoke.mjs` from `phase-2/` to validate source-record counts, uniqueness, HTTPS URLs and the discovery queue.
