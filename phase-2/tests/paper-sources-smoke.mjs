@@ -21,7 +21,8 @@ for (const paper of registry.papers) {
   assert.ok(paper.sourcePageUrl.startsWith("https://"), paper.id + " must cite an HTTPS index");
   assert.equal(paper.paperVerification, "OFFICIAL_LINK_VERIFIED");
   assert.equal(paper.rights, "SOURCE_LINK_ONLY");
-  assert.equal(paper.answerKeyStatus, "NOT_LINKED");
+  assert.ok(["NOT_LINKED", "OFFICIAL_FINAL_KEY_LINKED"].includes(paper.answerKeyStatus));
+  if (paper.answerKeyUrl) assert.ok(paper.answerKeyUrl.startsWith("https://"));
   assert.ok(["JEE_MAIN", "JEE_ADVANCED"].includes(paper.exam));
 }
 for (const pending of registry.discoveryQueue) {
