@@ -31,3 +31,4 @@ jobs:
       - run: npm test
       - run: node tests/site-smoke.mjs
       - run: node tests/paper-sources-smoke.mjs
+      - run: node tests/ingestion-smoke.mjs
