@@ -62,7 +62,7 @@ function populate(){
  const verified=records.filter(q=>q.verification==="VERIFIED");
  $("totalCount").textContent=verified.length.toLocaleString();
  $("sessionCount").textContent=sessions(verified).toLocaleString();
- $("dataStatus").textContent=verified.length?"Verified corpus":"Awaiting data";
+ $("dataStatus").textContent=(verified.length?"Verified corpus":"Awaiting data")+(rejectedCount?" · "+rejectedCount+" invalid rejected":"");
  render();
 }
 ["search","exam","year","subject","chapter"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
