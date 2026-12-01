@@ -484,10 +484,10 @@
       "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_1_English.pdf",
       "sourceAccessedAt": "2026-12-01",
       "paperVerification": "OFFICIAL_LINK_VERIFIED",
-      "answerKeyUrl": "https://www.jeeadv.ac.in/documents/p1_solutions_final.pdf",
-      "answerKeyStatus": "OFFICIAL_FINAL_KEY_LINKED",
+      "answerKeyUrl": null,
+      "answerKeyStatus": "NOT_LINKED",
       "rights": "SOURCE_LINK_ONLY",
-      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official final answer key is linked; question-level reconciliation remains pending."
+      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official final answer key is linked; question-level reconciliation remains pending. Advanced final answer key is not yet independently verified; question-level import is blocked."
     },
     {
       "id": "2025-advanced-paper-2",
@@ -508,10 +508,10 @@
       "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
       "sourceAccessedAt": "2026-12-01",
       "paperVerification": "OFFICIAL_LINK_VERIFIED",
-      "answerKeyUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
-      "answerKeyStatus": "OFFICIAL_FINAL_KEY_LINKED",
+      "answerKeyUrl": null,
+      "answerKeyStatus": "NOT_LINKED",
       "rights": "SOURCE_LINK_ONLY",
-      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official PDF identifies itself as the final answer key; question-level reconciliation remains pending."
+      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official PDF identifies itself as the final answer key; question-level reconciliation remains pending. Advanced final answer key is not yet independently verified; question-level import is blocked."
     }
   ],
   "discoveryQueue": [
@@ -589,11 +589,11 @@
       "paper": "Paper 1",
       "documentTitle": "JEE Advanced 2025 Paper 1 Final Answer Key",
       "sourcePageUrl": "https://jeeadv.ac.in/archive.html",
-      "sourceUrl": "https://www.jeeadv.ac.in/documents/p1_solutions_final.pdf",
+      "sourceUrl": "https://jeeadv.ac.in/archive.html",
       "sourceAccessedAt": "2026-12-01",
-      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "status": "PENDING",
       "matchingScope": "PAPER_SPECIFIC",
-      "notes": "Official IIT/JAB PDF. Contains sectioned subject-wise questions and final answers; question inventory must retain section and question numbering."
+      "notes": "PENDING: the previously registered direct PDF could not be independently confirmed. Do not use as an answer key until the official archive provides a distinct final-key document."
     },
     {
       "id": "2025-advanced-paper-2-final-key",
@@ -603,11 +603,11 @@
       "paper": "Paper 2",
       "documentTitle": "JEE Advanced 2025 Paper 2 Final Answer Key",
       "sourcePageUrl": "https://jeeadv.ac.in/archive.html",
-      "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
+      "sourceUrl": "https://jeeadv.ac.in/archive.html",
       "sourceAccessedAt": "2026-12-01",
-      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "status": "PENDING",
       "matchingScope": "PAPER_SPECIFIC",
-      "notes": "Official JEE Advanced archive PDF; its first page identifies it as Final Answer Key Paper 2. Verify question inventory against the corresponding Paper 2 source before import."
+      "notes": "PENDING: the previously registered URL resolves to the Paper 2 question paper, not a final answer key. Do not use as an answer key until a distinct official final-key document is located and checked."
     }
   ]
 }
