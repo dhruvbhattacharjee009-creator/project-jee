@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { getChapterDistribution, getSessionFrequency } from "../src/domain/analytics.js";
+import { filterPyqs, type PyqRecord } from "../src/domain/pyq.js";
+
+const base: PyqRecord = {
+  id: "q1", exam: "JEE_MAIN", year: 2025, session: "January", paper: "Shift 1",
+  questionNumber: "1", subject: "PHYSICS", chapterId: "mechanics",
+  chapterName: "Mechanics", topicId: "laws", topicName: "Laws of Motion",
+  questionHash: "a".repeat(64), sourceUrl: "https://example.org/paper",
+  sourceTitle: "Source paper", sourceAccessedAt: "2025-01-25T00:00:00Z",
+  answerKeyUrl: "https://example.org/key", verification: "VERIFIED",
+  rights: "SOURCE_LINK_ONLY",
+};
+
+const records: PyqRecord[] = [
+  base,
+  { ...base, id: "q2", questionNumber: "2", questionHash: "b".repeat(64), chapterId: "algebra", chapterName: "Algebra" },
+  { ...base, id: "q3", questionNumber: "3", questionHash: "c".repeat(64), verification: "NEEDS_REVIEW" },
+  { ...base, id: "q4", questionNumber: "4", questionHash: "d".repeat(64), year: 2024, session: "April", paper: "Shift 2" },
+];
+
+describe("verified PYQ filtering", () => {
+  it("excludes unverified records by default", () => {
+    expect(filterPyqs(records)).toHaveLength(3);
+  });
+
+  it("applies exam, year, subject and chapter filters", () => {
+    expect(filterPyqs(records, { year: 2025, subject: "PHYSICS", chapterId: "mechanics" })).toHaveLength(1);
+  });
+});
+
+describe("chapter distribution", () => {
+  it("uses only verified records and reports the indexed corpus denominator", () => {
+    const result = getChapterDistribution(records);
+    expect(result[0]).toMatchObject({
+      chapterId: "mechanics",
+      questionCount: 2,
+      indexedQuestionCount: 3,
+      observedSharePercent: 66.7,
+    });
+  });
+
+  it("returns an empty result when no verified records match", () => {
+    expect(getChapterDistribution(records, { year: 2030 })).toEqual([]);
+  });
+
+  it("counts distinct exam sessions", () => {
+    expect(getSessionFrequency(records)).toBe(2);
+  });
+});
