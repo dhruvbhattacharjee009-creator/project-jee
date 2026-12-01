@@ -64,34 +64,17 @@ CREATE TABLE pyq_questions (
   FOREIGN KEY (chapter_id, subject) REFERENCES chapters(id, subject) ON DELETE RESTRICT,
   FOREIGN KEY (topic_id, chapter_id) REFERENCES topics(id, chapter_id) ON DELETE RESTRICT,
   CHECK (topic_id IS NULL OR chapter_id IS NOT NULL),
-  CHECK (question_hash ~ '^[0-9a-f]{64}
-  CHECK ((verification <> 'VERIFIED') OR
-    (chapter_id IS NOT NULL AND source_question_url IS NOT NULL
-     AND answer_key_source_url IS NOT NULL AND verified_at IS NOT NULL
-     AND verified_by IS NOT NULL))
-);
-
-CREATE INDEX pyq_questions_subject_idx ON pyq_questions(subject);
-CREATE INDEX pyq_questions_chapter_idx ON pyq_questions(chapter_id);
-CREATE INDEX pyq_questions_verification_idx ON pyq_questions(verification);
-CREATE INDEX exam_sessions_year_idx ON exam_sessions(exam_year, exam);
-
--- Only this view is eligible for public analytics. Application queries should
--- still apply exam/year/session filters and display the indexed-corpus denominator.
-CREATE VIEW verified_pyq_analytics AS
-SELECT q.id, s.exam, s.exam_year, s.session_label, s.paper_label,
-       q.subject, q.chapter_id, c.name AS chapter_name,
-       q.topic_id, t.name AS topic_name
-FROM pyq_questions q
-JOIN exam_sessions s ON s.id = q.exam_session_id
-JOIN chapters c ON c.id = q.chapter_id
-LEFT JOIN topics t ON t.id = q.topic_id
-WHERE q.verification = 'VERIFIED';
-),
-  CHECK ((verification <> 'VERIFIED') OR
-    (chapter_id IS NOT NULL AND source_question_url IS NOT NULL
-     AND answer_key_source_url IS NOT NULL AND verified_at IS NOT NULL
-     AND verified_by IS NOT NULL))
+  CHECK (question_hash ~ '^[0-9a-f]{64}$'),
+  CHECK (
+    verification <> 'VERIFIED'
+    OR (
+      chapter_id IS NOT NULL
+      AND source_question_url IS NOT NULL
+      AND answer_key_source_url IS NOT NULL
+      AND verified_at IS NOT NULL
+      AND verified_by IS NOT NULL
+    )
+  )
 );
 
 CREATE INDEX pyq_questions_subject_idx ON pyq_questions(subject);
