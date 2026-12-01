@@ -60,11 +60,11 @@ export function validatePyqRecord(value: unknown): ValidationResult {
   for (const field of ["id", "session", "paper", "questionNumber", "sourceTitle"] as const) {
     if (typeof q[field] !== "string" || !q[field].trim()) errors.push(`Missing required field: ${field}.`);
   }
-  if (!exams.includes(String(q.exam))) errors.push("Invalid exam kind.");
+  if (typeof q.exam !== "string" || !exams.includes(q.exam)) errors.push("Invalid exam kind.");
   if (!Number.isInteger(q.year) || Number(q.year) < 2002 || Number(q.year) > 2100) errors.push("Invalid exam year.");
-  if (!subjects.includes(String(q.subject))) errors.push("Invalid subject.");
-  if (!states.includes(String(q.verification))) errors.push("Invalid verification state.");
-  if (!rights.includes(String(q.rights))) errors.push("Invalid content-rights value.");
+  if (typeof q.subject !== "string" || !subjects.includes(q.subject)) errors.push("Invalid subject.");
+  if (typeof q.verification !== "string" || !states.includes(q.verification)) errors.push("Invalid verification state.");
+  if (typeof q.rights !== "string" || !rights.includes(q.rights)) errors.push("Invalid content-rights value.");
   if (typeof q.questionHash !== "string" || !/^[0-9a-f]{64}$/.test(q.questionHash)) errors.push("Question hash must be 64 lowercase hexadecimal characters.");
   if (!isHttpsUrl(q.sourceUrl)) errors.push("Source URL must use HTTPS.");
   if (!isHttpsUrl(q.answerKeyUrl)) errors.push("Answer-key URL must use HTTPS.");
