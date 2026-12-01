@@ -37,3 +37,12 @@ npm run typecheck
 ```
 
 This is the domain/data foundation, not the finished Phase 2 product. The React interface, ingestion worker, authenticated API and live PostgreSQL deployment are deliberately not connected until the Phase 1 UI is cleared and the data sources/hosting are validated.
+
+## Question-level ingestion — current milestone
+
+- Official 2025 final answer-key documents are registered separately from question-paper PDFs.
+- JEE Main 2025 answer-key PDFs are session/shift indexes; do not assume a single key page matches every paper.
+- JEE Advanced 2025 Paper 1 and Paper 2 final-key references are linked to their corresponding paper records.
+- `data/question-intake.json` is intentionally empty until exact paper/key reconciliation and syllabus mapping are reviewed.
+- `src/domain/ingestion.ts` enforces HTTPS provenance and blocks VERIFIED status without a reviewed chapter mapping.
+- No full question text or answer-key tables are copied into the repository.
