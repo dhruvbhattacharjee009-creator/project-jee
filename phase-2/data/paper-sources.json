@@ -484,10 +484,10 @@
       "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_1_English.pdf",
       "sourceAccessedAt": "2026-12-01",
       "paperVerification": "OFFICIAL_LINK_VERIFIED",
-      "answerKeyUrl": null,
-      "answerKeyStatus": "NOT_LINKED",
+      "answerKeyUrl": "https://www.jeeadv.ac.in/documents/p1_solutions_final.pdf",
+      "answerKeyStatus": "OFFICIAL_FINAL_KEY_LINKED",
       "rights": "SOURCE_LINK_ONLY",
-      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification."
+      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official final answer key is linked; question-level reconciliation remains pending."
     },
     {
       "id": "2025-advanced-paper-2",
@@ -508,10 +508,10 @@
       "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
       "sourceAccessedAt": "2026-12-01",
       "paperVerification": "OFFICIAL_LINK_VERIFIED",
-      "answerKeyUrl": null,
-      "answerKeyStatus": "NOT_LINKED",
+      "answerKeyUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
+      "answerKeyStatus": "OFFICIAL_FINAL_KEY_LINKED",
       "rights": "SOURCE_LINK_ONLY",
-      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification."
+      "notes": "Direct PDF link listed in the official JEE Advanced past-question-paper archive. Answer-key source must be linked separately before question-level verification. Official PDF identifies itself as the final answer key; question-level reconciliation remains pending."
     }
   ],
   "discoveryQueue": [
@@ -550,6 +550,64 @@
       "sourceTitle": "National Testing Agency notice-board archive",
       "status": "INDEX_ONLY_REQUIRES_PAPER_MATCH",
       "notes": "NTA archive identified; individual 2021 JEE Main question-paper documents not yet matched and checked."
+    }
+  ],
+  "answerKeyDocuments": [
+    {
+      "id": "2025-main-session-1-final-key",
+      "exam": "JEE_MAIN",
+      "year": 2025,
+      "session": "January",
+      "paper": "Paper 1 (B.E./B.Tech.)",
+      "documentTitle": "JEE Main 2025 Session 1 Final Answer Key (as on 10 February 2025)",
+      "sourcePageUrl": "https://jeemain.nta.nic.in/document-category/2025-public-notices/",
+      "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20250210115032.pdf",
+      "sourceAccessedAt": "2026-12-01",
+      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "matchingScope": "SESSION_SHIFT_INDEX",
+      "notes": "Official NTA final-key PDF. It contains multiple date/shift tables; individual paper-to-page matches must be checked before importing any question answer."
+    },
+    {
+      "id": "2025-main-session-2-final-key",
+      "exam": "JEE_MAIN",
+      "year": 2025,
+      "session": "April",
+      "paper": "Paper 1 (B.E./B.Tech.)",
+      "documentTitle": "JEE Main 2025 Session 2 Final Answer Keys (as on 18 April 2025)",
+      "sourcePageUrl": "https://jeemain.nta.nic.in/document-category/2025-public-notices/",
+      "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2025/04/2025041892.pdf",
+      "sourceAccessedAt": "2026-12-01",
+      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "matchingScope": "SESSION_SHIFT_INDEX",
+      "notes": "Official NTA final-key PDF; first page identifies 2 April Shift 1 and later pages enumerate other shifts. Keep question IDs and correct option IDs paired by exact shift and question ID."
+    },
+    {
+      "id": "2025-advanced-paper-1-final-key",
+      "exam": "JEE_ADVANCED",
+      "year": 2025,
+      "session": "Annual",
+      "paper": "Paper 1",
+      "documentTitle": "JEE Advanced 2025 Paper 1 Final Answer Key",
+      "sourcePageUrl": "https://jeeadv.ac.in/archive.html",
+      "sourceUrl": "https://www.jeeadv.ac.in/documents/p1_solutions_final.pdf",
+      "sourceAccessedAt": "2026-12-01",
+      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "matchingScope": "PAPER_SPECIFIC",
+      "notes": "Official IIT/JAB PDF. Contains sectioned subject-wise questions and final answers; question inventory must retain section and question numbering."
+    },
+    {
+      "id": "2025-advanced-paper-2-final-key",
+      "exam": "JEE_ADVANCED",
+      "year": 2025,
+      "session": "Annual",
+      "paper": "Paper 2",
+      "documentTitle": "JEE Advanced 2025 Paper 2 Final Answer Key",
+      "sourcePageUrl": "https://jeeadv.ac.in/archive.html",
+      "sourceUrl": "https://jeeadv.ac.in/past_qps/2025_2_English.pdf",
+      "sourceAccessedAt": "2026-12-01",
+      "status": "OFFICIAL_FINAL_KEY_LINK_VERIFIED",
+      "matchingScope": "PAPER_SPECIFIC",
+      "notes": "Official JEE Advanced archive PDF; its first page identifies it as Final Answer Key Paper 2. Verify question inventory against the corresponding Paper 2 source before import."
     }
   ]
 }
