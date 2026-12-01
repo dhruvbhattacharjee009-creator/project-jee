@@ -1,0 +1,32 @@
+name: Phase 2 checks
+on:
+  push:
+    branches: [phase-2-preparation]
+    paths:
+      - "phase-2/**"
+      - ".github/workflows/phase-2-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "phase-2/**"
+      - ".github/workflows/phase-2-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  domain-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phase-2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: phase-2/package.json
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
