@@ -42,7 +42,7 @@ describe("Phase 3 chapter blueprint", () => {
     const report = buildChapterBlueprint(fixture, {
       subject: "PHYSICS", exam: "JEE_MAIN", fromYear: 2025, toYear: 2025,
     });
-    expect(report.indexedQuestionCount).toBe(3);
+    expect(report.indexedQuestionCount).toBe(4);
     expect(report.chapters).toHaveLength(1);
     expect(report.chapters[0]!.chapterName).toBe("Mechanics");
   });
