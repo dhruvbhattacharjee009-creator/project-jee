@@ -1,0 +1,21 @@
+{
+  "profile": "android-4gb-cpu-prototype",
+  "purpose": "Conservative starting limits for future small-model experiments; not a benchmark or guarantee.",
+  "max_corpus_chars": 100000,
+  "max_vocabulary": 256,
+  "context_length": 64,
+  "batch_size": 8,
+  "embedding_dimension": 32,
+  "transformer_layers": 1,
+  "attention_heads": 2,
+  "max_training_steps": 2000,
+  "checkpoint_interval": 100,
+  "precision": "float32",
+  "device": "cpu",
+  "notes": [
+    "These limits are starting caps and must be profiled on the actual phone.",
+    "Close other memory-heavy apps during experiments.",
+    "Do not load the entire future JEE corpus into RAM.",
+    "Increase one limit at a time only after memory and speed measurements."
+  ]
+}
