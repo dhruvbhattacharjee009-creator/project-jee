@@ -17,10 +17,11 @@ export function getChapterDistribution(
   filters: Omit<PyqFilters, "chapterId" | "verification"> = {},
 ): ChapterDistribution[] {
   // Never allow caller-supplied runtime properties to widen public analytics beyond VERIFIED.
+  const { exam, year, subject } = filters;
   const eligible = filterPyqs(records, {
-    exam: filters.exam,
-    year: filters.year,
-    subject: filters.subject,
+    ...(exam !== undefined ? { exam } : {}),
+    ...(year !== undefined ? { year } : {}),
+    ...(subject !== undefined ? { subject } : {}),
     verification: "VERIFIED",
   });
   const denominator = eligible.length;

@@ -19,6 +19,7 @@ body.dark{color-scheme:dark;--bg:#101827;--panel:#172235;--panel2:#202e44;--line
  <nav class="nav" id="nav">
  <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
  <button data-page="pyq"><span class="ico">▤</span>PYQ Intelligence</button>
+ <button data-page="syllabus"><span class="ico">▥</span>Syllabus Library</button>
  <button data-page="blueprint"><span class="ico">◫</span>Chapter Blueprint</button>
  <button data-page="predictor"><span class="ico">⌁</span>Concept Predictor</button>
  <button data-page="lectures"><span class="ico">▷</span>Lecture Library</button>
@@ -43,6 +44,7 @@ body.dark{color-scheme:dark;--bg:#101827;--panel:#172235;--panel2:#202e44;--line
  <div class="section-head"><div><h2>Your preparation workspace</h2><p>Open a module to continue.</p></div><span class="tag">FOUNDATION RELEASE</span></div>
  <div class="grid modules">
   <article class="card module" data-open="pyq"><span class="symbol">▤</span><h3>PYQ Intelligence</h3><p>Explore past-paper questions, trends and verified solutions.</p><span class="go">Explore module →</span></article>
+  <article class="card module" data-open="syllabus"><span class="symbol">▥</span><h3>Syllabus Library</h3><p>Browse official syllabus versions and subject-wise units.</p><span class="go">Open syllabus →</span></article>
   <article class="card module" data-open="blueprint"><span class="symbol">◫</span><h3>Chapter Blueprint</h3><p>Understand chapter structure, prerequisites and priorities.</p><span class="go">Explore module →</span></article>
   <article class="card module" data-open="predictor"><span class="symbol">⌁</span><h3>Concept Predictor</h3><p>Evidence-led revision signals, never guaranteed predictions.</p><span class="go">Explore module →</span></article>
   <article class="card module" data-open="lectures"><span class="symbol">▷</span><h3>Lecture Library</h3><p>Curated learning resources with suitability notes.</p><span class="go">Explore module →</span></article>
@@ -68,7 +70,7 @@ body.dark{color-scheme:dark;--bg:#101827;--panel:#172235;--panel2:#202e44;--line
 </main></div>
 <script>
 const titles={home:['Good to see you.','A clearer view of what to learn, practise and improve next.'],pyq:['PYQ Intelligence','Find patterns in verified past-paper questions.'],blueprint:['Chapter Blueprint','See how concepts connect across the syllabus.'],predictor:['Concept Predictor','Use evidence to guide revision priorities.'],lectures:['Lecture Library','Find learning resources that match your needs.'],backlog:['Backlog Destroyer','Build a recovery plan at a sustainable pace.'],doubts:['Self-Doubt Centre','Keep questions visible until they are resolved.'],tests:['Test Series','Practise, review and learn from every attempt.'],analytics:['Performance Analytics','Understand progress from your recorded work.'],planner:['Study Planner','Plan focused sessions and track completion.'],formula:['Formula Bank','A growing reference for essential relationships.']};
-function openPage(key){if(key==="pyq"){window.location.href="phase-2/index.html";return;}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+key));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===key));document.getElementById('pageTitle').textContent=titles[key][0];document.getElementById('pageSub').textContent=titles[key][1];window.scrollTo({top:0,behavior:'smooth'});}
+function openPage(key){if(key==="pyq"){window.location.href="phase-2/index.html";return;}if(key==="syllabus"){window.location.href="phase-2/syllabus.html";return;}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+key));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===key));document.getElementById('pageTitle').textContent=titles[key][0];document.getElementById('pageSub').textContent=titles[key][1];window.scrollTo({top:0,behavior:'smooth'});}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)openPage(b.dataset.page)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open],[data-jump]');if(b)openPage(b.dataset.open||b.dataset.jump)});
 document.getElementById('themeBtn').onclick=()=>{const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☼ Light appearance':'◐ Dark appearance';};
