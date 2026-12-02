@@ -1,0 +1,36 @@
+name: Phase 3 blueprint checks
+
+on:
+  push:
+    branches: [phase-3-blueprints-trends]
+    paths:
+      - "phase-3/**"
+      - "phase-2/src/domain/pyq.ts"
+      - ".github/workflows/phase-3-checks.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "phase-3/**"
+      - "phase-2/src/domain/pyq.ts"
+      - ".github/workflows/phase-3-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  blueprint-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies
+        working-directory: phase-3
+        run: npm install
+      - name: Run blueprint tests
+        working-directory: phase-3
+        run: npm test
+      - name: Type-check
+        working-directory: phase-3
+        run: npm run typecheck
